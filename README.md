@@ -386,3 +386,18 @@ Everyone knows thieves have the same tools. A detector that protects a victim al
 ```
 
 The attacker knowing he was detected does not undo the protection: the victim reached safety, the evidence left her phone before he could react, and the fingerprint that identifies his device is already with the police. A tool both sides can hold still protects the side that acts first — and the Sentinel is built so the victim acts first.
+
+### Case 17: car pursuit, both sides equipped
+
+```text
+22:20 avenue: victim's Sentinel alerts — one vehicle behind through two turns (signal -72, near)
+22:21 attacker's Sentinel shows the victim's phone ahead, and the police post receiver two blocks north
+22:22 victim changes route on purpose: the vehicle follows the change (signal -70)
+22:22 AI: "Confirmed following. Police post 600 meters north. Route open. Do not drive home."
+22:23 WhatsApp to trusted contact: live route and follower timeline, updating every turn
+22:25 victim reaches the police post: the post receiver logs the follower fingerprint
+22:26 follower stops half a block away, then leaves: fingerprint and timeline already with the police
+22:27 Alert closed at a safe point: full route evidence handed over
+```
+
+Both sides held the same instrument. The attacker knew the post was watching and still could not undo the pursuit: the victim was warned at the second turn, the route evidence left her phone at every turn, and the post recorded his fingerprint before he left. The side that acts first wins, and the Sentinel makes the victim act first.
