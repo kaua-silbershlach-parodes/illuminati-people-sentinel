@@ -292,3 +292,33 @@ Alert: A vehicle is following your route — log saved
 Victim action: do not drive home. Go to a police station, a fire station, or a lit public place with people, call the police while driving, and hand over the route timeline. On a motorcycle, the same rule holds: public place first, home never.
 
 Cars already watch themselves with cameras and location tracking — a Tesla, for example, records with Sentry Mode and shows the car's own position in its app. What Tesla does not have, and no production car has, is follower detection: nothing warns the driver that the same vehicle survived every turn behind them. Cameras record the pursuit after it happens; the Sentinel warns during it, on the driver's phone, in any car or on any motorcycle.
+
+### Case 14: escaping with the compass
+
+The compass is not only a warning. It is an escape instrument: it tells the victim which way is away from the follower, and whether the escape is working.
+
+```text
+                 N
+            NW       NE
+                 |
+        W -------@------- E
+                 |
+            SW   X   SE
+                 S
+
+X = following device, south, near (about 6 meters)
+Alert: Follower behind you, south, near — move north toward the lit avenue
+```
+
+The escape, minute by minute:
+
+```text
+22:40 street: follower south, near (about 6 meters)
+22:41 you turn north toward the lit avenue: follower turns too, still south
+22:43 you cross to the avenue: follower now southwest, far (about 20 meters)
+22:45 you enter a lit store: follower stops outside, south, far
+22:47 follower leaves: signal gone, log saved
+Alert closed: escape confirmed, timeline sent to trusted contact
+```
+
+Victim action: move opposite the signal, toward light and people. Change direction once and watch the compass: if the signal turns with you, it is following; if it stays behind and fades, you are escaping. Never run home, and never confront the follower — the compass exists so you do not have to guess which way is safe.
