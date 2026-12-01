@@ -137,3 +137,31 @@ Notification: Suspect device in the area, far — monitoring
 Victim action: no panic, keep walking your route, and let the Sentinel keep watching. If the signal rises to near or very close, the alert fires.
 
 In every case the full log — place, time, signal, and distance band for each detection — is saved on the device and sent to WhatsApp when internet is available, ready to hand to the police as evidence.
+
+## Evolution roadmap: from detection to direction
+
+Today the Sentinel answers three questions: is something following me, how close is it, and since when. The evolution answers the fourth: from which direction. Each phase below is documented so the project can grow toward saving a life in danger, not only recording one.
+
+### Phase 1: phone only (current design)
+
+One phone, one antenna. Distance in bands, persistence across route segments, alerts, evidence. This already saves lives: the victim is warned on the street, before reaching home.
+
+### Phase 2: antenna array for direction
+
+Bluetooth 5.1 direction finding uses an array of antennas and measures the angle of arrival of each advertisement. With a small antenna array accessory, the Sentinel gains a compass bearing: the follower is 6 meters behind you, to the south; the tracker signal comes from inside your own bag. Direction turns "someone is near" into "someone is there", which is what a victim needs to move the right way and what police need to act.
+
+### Phase 3: multiple receivers, triangulation
+
+Two or three receivers — phone, watch, a companion's phone, fixed receivers at a station or building entrance — hear the same device from different positions. Their distance bands intersect into a position on the map. The follower stops being a signal and becomes a point moving behind the victim in real time.
+
+### Phase 4: precise distance with UWB
+
+Ultra-wideband radios measure distance in centimeters instead of bands. Where UWB is available, the alert can say "2 meters behind you" instead of "very close", and a hidden tracker can be located inside a bag or under a car without guessing.
+
+### Phase 5: protected places and community alerts
+
+Fixed receivers at stations, schools, hospitals, and building entrances watch for the same fingerprints. When a victim's Sentinel raises a following alert inside a protected place, staff receive the incident with the timeline while the victim is still there. Trusted contacts receive the live summary on WhatsApp, not only the final log.
+
+### What never changes
+
+Every phase keeps the same core: detect, alert early, preserve evidence, and never expose the victim's own data. Direction and position are computed on the device; only aggregate alerts leave it. The goal of every phase is the same as the first: warn the victim in time to reach safety, and give police a timeline that holds.
