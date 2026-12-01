@@ -401,3 +401,15 @@ The attacker knowing he was detected does not undo the protection: the victim re
 ```
 
 Both sides held the same instrument. The attacker knew the post was watching and still could not undo the pursuit: the victim was warned at the second turn, the route evidence left her phone at every turn, and the post recorded his fingerprint before he left. The side that acts first wins, and the Sentinel makes the victim act first.
+
+## What it costs the population
+
+Version 1 is Bluetooth on the phone. The population does not need to buy the full evolution to be protected, and antennas are not part of version 1: they are a later investment phase. The expensive parts are shared by places, not charged to each victim:
+
+- **Version 1, Bluetooth phone:** the first version uses the phone already in the pocket as the sensor, so protection can reach the population first and cheaply.
+- **Antenna phase:** requires investment in antenna hardware or an accessory for people at higher risk, police, and protected places. It improves direction, but basic following alerts do not depend on it.
+- **Phase 3, multiple receivers:** the cost moves from the person to the place. One receiver installation at a station, school, hospital, or police post protects everyone who passes there.
+- **Phase 4, precise distance:** uses UWB where the phone already supports it. It is an enhancement for phones that have it, not an entry ticket for everyone else.
+- **Phase 5, protected places:** public and private infrastructure investment. The cost is shared across the place and its users, the same way lighting, cameras, and guards are shared today.
+
+The full evolution would cost real money if built everywhere at once. Built in the right order, it does not: phones first, safe points on the map next, receivers where risk is highest, antennas for the people and posts that need direction most, and precise distance only where the hardware already exists. That order keeps the population protected from the first phase while the stronger phases are added where they save the most lives.
