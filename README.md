@@ -165,3 +165,81 @@ Fixed receivers at stations, schools, hospitals, and building entrances watch fo
 ### What never changes
 
 Every phase keeps the same core: detect, alert early, preserve evidence, and never expose the victim's own data. Direction and position are computed on the device; only aggregate alerts leave it. The goal of every phase is the same as the first: warn the victim in time to reach safety, and give police a timeline that holds.
+
+## Direction use cases: the compass
+
+With an antenna array, every alert gains a compass bearing. The victim sees one compass, with herself in the center and each relevant device placed by direction and distance band:
+
+```text
+                 N
+            NW       NE
+                 |
+        W -------@------- E
+                 |
+            SW       SE
+                 S
+
+@ = you
+```
+
+### Case 7: follower behind you, to the south
+
+```text
+                 N
+            NW       NE
+                 |
+        W -------@------- E
+                 |
+            SW   X   SE
+                 S
+
+X = following device, south, near (about 6 meters)
+Alert: Follower behind you, south, near — move north toward the lit avenue
+```
+
+Victim action: walk toward the opposite direction of the signal, into light and people, and call for help. The compass keeps updating as both of you move.
+
+### Case 8: tracker inside your own bag
+
+```text
+                 N
+            NW       NE
+                 |
+        W -------@------- E
+                 |
+            SW       SE
+                 S
+
+X = tracker signal centered on you, very close, no direction
+Alert: Tracker signal is on you — check your bag and clothes
+```
+
+Victim action: a signal with no direction and very close range is carried by you. Stop in a safe public place and search your belongings.
+
+### Case 9: two devices, two directions
+
+```text
+                 N
+            NW       NE
+                 |
+        W ---A---@---B--- E
+                 |
+            SW       SE
+                 S
+
+A = suspect device, west, far (across the platform)
+B = suspect device, east, near (same platform, approaching)
+Alert: East device approaching — west device monitoring
+```
+
+Victim action: move away from the near direction first. The compass separates a distant watcher from the one closing in.
+
+### Case 10: triangulated position on the map
+
+With two or more receivers, the compass becomes a map point. The follower is no longer a direction but a position moving behind the victim, shared live with a trusted contact and, inside a protected place, with staff.
+
+```text
+22:03 square: follower position 8 meters south of you
+22:04 square: follower position 6 meters south, closing
+22:04 Alert sent: live position shared with trusted contact
+```
