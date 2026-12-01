@@ -293,9 +293,19 @@ Victim action: do not drive home. Go to a police station, a fire station, or a l
 
 Cars already watch themselves with cameras and location tracking — a Tesla, for example, records with Sentry Mode and shows the car's own position in its app. What Tesla does not have, and no production car has, is follower detection: nothing warns the driver that the same vehicle survived every turn behind them. Cameras record the pursuit after it happens; the Sentinel warns during it, on the driver's phone, in any car or on any motorcycle.
 
-### Case 14: escaping with the compass
+### Case 14: escaping with the compass, in action
 
 The compass is not only a warning. It is an escape instrument: it tells the victim which way is away from the follower, and whether the escape is working. The Sentinel finds the route to safety, the compass shows the follower, and the AI turns both into calm, spoken guidance — where to move, and where to go.
+
+Here is the whole escape in action, exactly as the victim lives it:
+
+```text
+22:38 street: you leave the station. 14 devices around you, all common.
+22:39 street: one device stays near you (signal -71, near). The crowd thins. It does not.
+22:40 street: the same device survives two turns (signal -68, near).
+```
+
+The alert fires, the compass opens, and the AI speaks:
 
 ```text
                  N
@@ -307,29 +317,21 @@ The compass is not only a warning. It is an escape instrument: it tells the vict
                  S
 
 X = following device, south, near (about 6 meters)
-Alert: Follower behind you, south, near — move north toward the lit avenue
+AI: "Follower behind you, south, about 6 meters. Turn north toward the lit avenue."
 ```
 
-How the escape runs:
-
-- The Sentinel reads the compass: the follower is south and near, so north is the way away.
-- It finds the route: the nearest lit, populated safe place in that direction — a station entrance, an open store, a police post — and opens the route in Google Maps.
-- The AI guides each step in plain words: "Turn north now. The avenue is 80 meters ahead. He is still behind you, south, about 6 meters. Keep walking."
-- Every direction change is checked against the compass: if the signal turns with the victim, the AI says so and changes the route; if the signal falls behind and fades, the AI confirms the escape is working.
-- The trusted contact receives the live timeline on WhatsApp while the escape is happening, not after it ends.
-
-The escape, minute by minute:
+The Sentinel finds the route — station entrance, 120 meters north — and opens it in Google Maps. The escape runs:
 
 ```text
-22:40 street: follower south, near (about 6 meters)
-22:40 AI: "Follower behind you, south. Turn north toward the lit avenue."
-22:41 you turn north: follower turns too, still south, near
-22:42 AI: "He turned with you. Keep going north. Safe place: station entrance, 120 meters."
-22:43 you cross to the avenue: follower now southwest, far (about 20 meters)
-22:44 AI: "Distance growing. He is falling behind. Continue to the station entrance."
-22:45 you enter the station: follower stops outside, south, far
-22:47 follower leaves: signal gone, log saved
-Alert closed: escape confirmed, timeline sent to trusted contact
+22:41 you turn north: follower turns too, still south, near (about 6 meters)
+22:41 AI: "He turned with you. Keep going north. The avenue is 80 meters ahead."
+22:42 you cross the avenue: follower now southwest, far (about 20 meters)
+22:42 AI: "Distance growing. He is falling behind. Continue to the station entrance."
+22:43 WhatsApp to trusted contact: "Following alert active. Route: station entrance. Follower southwest, far."
+22:44 you enter the station: follower stops outside, south, far (about 25 meters)
+22:44 AI: "You are inside. Stay near staff. He stopped outside."
+22:46 follower leaves: signal gone
+22:46 Alert closed: escape confirmed. Full timeline sent to trusted contact and saved as evidence.
 ```
 
 Victim action: follow the guidance, move opposite the signal toward light and people, and never run home or confront the follower. The compass shows where the danger is, the route shows where safety is, and the AI connects the two — so the victim never has to guess which way to run.
