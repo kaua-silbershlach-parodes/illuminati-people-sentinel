@@ -13,32 +13,25 @@ An installable module of the A Elite Estrangeira Institute platform. It detects 
 - Raises an alert notification the moment a Flipper Zero spam suspect or a following tracker is detected, even with the screen locked.
 - When internet is available, sends the summary to WhatsApp. A Groq API key entered at runtime can turn the aggregate counts into a short investigation note; only aggregates are sent, never the full raw device list.
 
-## Use case: investigation timeline
+## Use case: the victim
+
+You are walking home at night. Someone has hidden a tracker in your bag, and you do not know it yet.
 
 ```text
-Illuminati BLE Sentinel — Investigation report
-Period: 21:40-21:55 | Places: train, station, street, square
-
-21:40 train: 41 devices, no suspects
-21:44 train: 38 devices, 3 left
-21:47 station: AirTag appears (signal -70)
-21:50 station: AirTag present (signal -66)
-21:52 street: same AirTag present (signal -64)
-21:55 square: AirTag still present after 8 minutes (signal -61)
-
-Unique devices in the period: 57
-Suspects: 1 AirTag
-Conclusion: tracker following across 3 places.
-Evidence: full log saved, with time and signal.
+21:40 train: you board. 41 devices around you, nothing suspicious.
+21:47 station: you get off. A tracker appears near you (signal -70).
+21:50 station: still there while you cross the platform (signal -66).
+21:52 street: you turn two corners. The same tracker is still with you (signal -64).
+21:55 square: 8 minutes, 3 places, the tracker never left (signal -61).
 ```
 
-Notifications during the same period:
+Your phone warns you before you reach your door:
 
 ```text
-21:40 Notification: Scanning — 41 devices at train
-21:47 Notification: Tracker detected — AirTag at station
 21:55 Alert: Tracker following across 3 places — log saved
-21:56 WhatsApp: summary sent when internet became available
+21:56 WhatsApp: summary sent to your trusted contact when internet became available
 ```
 
-The timeline shows which devices were nearby, when they arrived and left, and whether a tracker followed the person across places. The full log is kept as evidence, with time and signal strength for every detection.
+You stop in a lit public place instead of going home. You open the log, find the tracker in your bag, and hand the full timeline — every place, time, and signal — to the police as evidence.
+
+Without the Sentinel, you would have carried the tracker home and shown the stalker where you live. With it, the following is detected on the street, the alert reaches your contact, and the evidence is already saved.
