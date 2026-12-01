@@ -436,3 +436,9 @@ Result: the system protected the person from the watcher, not only from the foll
 ```
 
 A tool that can follow a victim's route can also be turned against the victim by whoever holds the keys. The Sentinel therefore protects in both directions: against the attacker on the street, and against the corrupt insider behind the screen.
+
+### Audit-log proof pattern
+
+![Audit-log example](docs/flock-audit-log-example.png)
+
+This audit table is shown for the pattern, not as a verdict on any individual search: repeated searches recorded with reason `N/A` and no case number. That is exactly the pattern the Sentinel refuses. Access without a victim case and a stated purpose is blocked, logged, and treated as attempted misuse.
