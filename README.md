@@ -413,3 +413,26 @@ Version 1 is Bluetooth on the phone. The population does not need to buy the ful
 - **Phase 5, protected places:** public and private infrastructure investment. The cost is shared across the place and its users, the same way lighting, cameras, and guards are shared today.
 
 The full evolution would cost real money if built everywhere at once. Built in the right order, it does not: phones first, safe points on the map next, receivers where risk is highest, antennas for the people and posts that need direction most, and precise distance only where the hardware already exists. That order keeps the population protected from the first phase while the stronger phases are added where they save the most lives.
+
+## When the watcher is corrupt
+
+Protection systems can be abused by insiders. Everyone knows corrupt officers exist who open police systems to investigate wives, partners, vehicles, and routines for personal reasons, and camera-network cases show the same risk at larger scale: broad access plus weak audit turns a safety tool into a spying tool. The Sentinel is designed against that abuse, not only against the follower on the street:
+
+- **The victim owns the case.** A timeline exists because a victim's Sentinel raised an alert or the victim chose to share it. There is no general browsing of people, spouses, or vehicles.
+- **Access is purpose-bound.** Police and protected places receive the active alert, the route, and the evidence for that case — not a searchable history of everyone nearby.
+- **Every access is logged.** Who opened a case, when, and what they saw is recorded, and the victim can see that record. Silent lookups are treated as abuse, not as a feature.
+- **No case, no access.** A request about a spouse, a partner, or a vehicle without an active victim case is refused and logged as an attempted misuse.
+- **Minimal data leaves the phone.** Aggregates and the alert timeline travel; the full raw device list stays on the victim's device unless the victim hands it over as evidence.
+- **Retention is limited.** Case data is kept for the investigation the victim opened, not forever, and deletion is recorded the same way access is.
+
+### Case 18: the corrupt insider
+
+```text
+23:10 system: an officer tries to open a vehicle history with no active victim case
+23:10 Sentinel: access refused — no case, no purpose
+23:10 audit: attempt recorded with officer identity, time, and target
+23:11 supervisor alert: attempted misuse logged for review
+Result: the system protected the person from the watcher, not only from the follower
+```
+
+A tool that can follow a victim's route can also be turned against the victim by whoever holds the keys. The Sentinel therefore protects in both directions: against the attacker on the street, and against the corrupt insider behind the screen.
