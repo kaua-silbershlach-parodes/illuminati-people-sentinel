@@ -276,3 +276,19 @@ Alert: Active Wi-Fi camera in this room — log saved
 ```
 
 Victim action: leave the room, do not touch the device, call the police, and hand over the log. A camera that transmits nothing will not appear here; the Sentinel says so instead of promising what radio cannot hear.
+
+### Case 13: followed by car or motorcycle
+
+You are driving. Traffic changes around you, cars turn off, motorcycles pass — but one vehicle stays behind you through every turn. Its phone, tracker, or tire-pressure sensors stay near while every other vehicle changes.
+
+```text
+22:20 avenue: one vehicle behind you (signal -74, near)
+22:24 two turns later: same vehicle still behind (signal -72)
+22:28 you change route on purpose: same vehicle follows the change (signal -70)
+22:31 empty street: still behind you, no other traffic (signal -69)
+Alert: A vehicle is following your route — log saved
+```
+
+Victim action: do not drive home. Go to a police station, a fire station, or a lit public place with people, call the police while driving, and hand over the route timeline. On a motorcycle, the same rule holds: public place first, home never.
+
+Cars already watch themselves with cameras and location tracking — a Tesla, for example, records with Sentry Mode and shows the car's own position in its app. What Tesla does not have, and no production car has, is follower detection: nothing warns the driver that the same vehicle survived every turn behind them. Cameras record the pursuit after it happens; the Sentinel warns during it, on the driver's phone, in any car or on any motorcycle.
