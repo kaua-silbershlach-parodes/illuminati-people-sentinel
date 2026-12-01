@@ -19,6 +19,10 @@ Tracker stalking is a documented, repeated crime, not a hypothesis. Lawsuits ove
 - Raises an alert notification the moment a Flipper Zero spam suspect or a following tracker is detected, even with the screen locked.
 - When internet is available, sends the summary to WhatsApp. A Groq API key entered at runtime can turn the aggregate counts into a short investigation note; only aggregates are sent, never the full raw device list.
 
+## Which signals are closest
+
+The closest signals are normally your own: your phone, watch, and earbuds sit at very close range all day. The Sentinel keeps an allowlist of your own devices, learned at home, so they never raise an alert. After your own devices, the next closest persistent signals are the ones that matter: a follower a few meters behind stays near, and a tracker in your bag stays very close. A stranger passing by crosses from far to near and back to far within seconds; a follower holds near for minutes, across segment changes. Closest plus persistent is the danger signal — closest alone is just your own pocket.
+
 ## How it gets smarter along a route
 
 A real route is not one place. It is home, street, platform, train, stairs, station exit — and each segment has its own crowd of signals. The Sentinel scores persistence across segments instead of reacting to raw counts:
@@ -42,21 +46,24 @@ What it cannot do: silence the attacker's radio or stop the operating system fro
 
 ## Use cases
 
-### Case 1: the full route home
+### Case 1: the full route home, five devices following
 
-You leave home, walk to the station, ride the train, climb the stairs, and exit. Hundreds of signals appear and disappear. One device survives every segment with you.
+You leave work at 18:02. The station is crowded, the train is packed, and by the time you exit, five devices have survived every segment with you. Five followers sounds like a lot — until the Sentinel separates them: two are your own watch and earbuds, one is a commuter who left at the exit, and two are unknown, near, and still with you on the empty street.
 
 ```text
-07:58 home street: 6 devices, baseline normal
-08:04 platform: 58 devices, crowd turning over
-08:07 train: 213 devices, one device near you (signal -68)
-08:19 train: 187 devices, same device still near (signal -65)
-08:22 stairs: crowd thins to 19 devices, same device survives the choke point (signal -63)
-08:24 station exit: 11 devices, same device still with you (signal -62)
-Alert: A device followed you across 5 segments — log saved
+18:02 office door: 9 devices, your own watch and earbuds very close (allowlisted)
+18:05 street: 14 devices, crowd light
+18:09 platform: 63 devices, crowd turning over every minute
+18:11 train doors: 148 devices, five unknown devices near you
+18:14 train: 201 devices, the same five still near (signals -66 to -71)
+18:21 train: 176 devices, three of the five leave at a station
+18:24 stairs: 22 devices, two unknown devices survive the choke point (signals -64, -67)
+18:26 station exit: 8 devices, the same two still near on the empty street
+18:27 street: crowd gone, two devices still following (signals -63, -66)
+Alert: 2 unknown devices followed you across 6 segments — log saved
 ```
 
-Victim action: do not continue home. Stop inside the station near staff or security, call the police or a trusted contact, and hand over the route timeline as evidence.
+Victim action: do not continue home. Stop inside the station near staff or security, call the police or a trusted contact, and hand over the route timeline as evidence. Five devices at the exit is common; two unknown devices still near you on an empty street is not.
 
 ### Case 2: a follower in the crowd
 
@@ -64,7 +71,9 @@ Someone follows you on the street or inside the crowd. Their phone, watch, or tr
 
 ```text
 21:47 station: one device stays near you (signal -70, near)
+21:49 platform: crowd changes completely, the device remains (signal -69)
 21:52 street: you turn two corners, it turns with you (signal -64, near)
+21:54 crossing: you stop at a red light, it stops too (signal -63)
 21:55 square: 8 minutes, 3 places, it never left (signal -61, very close)
 Alert: A device is following you across 3 places — log saved
 ```
@@ -77,8 +86,9 @@ A tracker was planted in your bag, coat, or car — the pattern in reported case
 
 ```text
 21:47 station: tracker detected (signal -55, very close)
+21:50 platform: still very close while the crowd empties (signal -54)
 21:52 street: still very close after two turns (signal -54)
-21:55 square: present in every place, always very close
+21:55 square: present in every place, always very close, nobody near you
 Alert: Tracker with you across 3 places — check your belongings
 ```
 
@@ -89,10 +99,11 @@ Victim action: stop in a safe public place, check your bag, clothes, and under t
 Someone near you is sending Bluetooth spam, flooding phones with pairing popups. The rule engine matches the flood, groups it into one incident, and fingerprints the source.
 
 ```text
-21:49 train: pairing advertisements flooding (12 new devices in 30 seconds)
-21:49 train: spam rule matched — source fingerprinted as Flipper Zero spam suspect
-21:49 train: 47 further advertisements grouped into the same incident
-Alert: Bluetooth spam nearby — one incident, log saved
+21:49:03 train: pairing advertisements flooding (12 new devices in 30 seconds)
+21:49:31 train: spam rule matched — source fingerprinted as Flipper Zero spam suspect
+21:50:12 train: 47 further advertisements grouped into the same incident
+21:52:40 next station: spam fingerprint still present after the stop
+Alert: Bluetooth spam nearby — one incident, source following, log saved
 ```
 
 Victim action: ignore every pairing popup, do not accept any pairing, move away from the area, and keep the log if the spam follows you.
@@ -103,8 +114,10 @@ The follower notices attention, turns their device off, and turns it back on lat
 
 ```text
 21:52 street: following device disappears
+21:55 square: still absent, crowd normal
 21:58 square: same device returns (signal -82, far)
 22:01 square: signal rising (signal -70, near) — coming closer again
+22:03 square: signal -64, near, holding position behind you
 Alert: Following device returned and is approaching
 ```
 
@@ -117,6 +130,7 @@ The suspect device is in the same place as you, but the signal says it is not cl
 ```text
 21:50 station: suspect device present (signal -85, far)
 21:53 station: still far, not approaching
+21:56 station: signal unchanged while you move 40 meters
 Notification: Suspect device in the area, far — monitoring
 ```
 
