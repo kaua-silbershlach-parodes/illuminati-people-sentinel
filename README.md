@@ -2,6 +2,15 @@
 
 An installable module of the A Elite Estrangeira Institute platform. It detects nearby Bluetooth Low Energy devices and Flipper Zero spam, records detections in local logs with time and signal strength, and sends the log to WhatsApp when internet is available.
 
+## How it works
+
+- Runs in the background while the user walks, scanning Bluetooth Low Energy devices continuously.
+- Records the places it passes: each detection is stored with the recognized place, time, and signal strength.
+- Recognizes the current place automatically from the device location, and can open the current area in Google Maps.
+- Counts devices, not people: one person can carry several devices, and another can carry none.
+- Alerts only on what matters: Flipper Zero spam suspects and trackers that keep following across places.
+- When internet is available, sends the summary to WhatsApp. A Groq API key entered at runtime can turn the aggregate counts into a short investigation note; only aggregates are sent, never the full raw device list.
+
 ## Use case: investigation timeline
 
 ```text
