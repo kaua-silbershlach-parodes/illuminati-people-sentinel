@@ -15,23 +15,23 @@ An installable module of the A Elite Estrangeira Institute platform. It detects 
 
 ## Use case: the victim
 
-You are walking home at night. Someone has hidden a tracker in your bag, and you do not know it yet.
+You are walking home at night. Someone is following you — on the street, inside the crowd, a few meters behind. You cannot see who it is, but their phone, watch, or tracker is with them.
 
 ```text
 21:40 train: you board. 41 devices around you, nothing suspicious.
-21:47 station: you get off. A tracker appears near you (signal -70).
-21:50 station: still there while you cross the platform (signal -66).
-21:52 street: you turn two corners. The same tracker is still with you (signal -64).
-21:55 square: 8 minutes, 3 places, the tracker never left (signal -61).
+21:47 station: you get off. One device stays near you (signal -70).
+21:50 station: the crowd changes. That device is still there (signal -66).
+21:52 street: you turn two corners. It turns with you (signal -64).
+21:55 square: 8 minutes, 3 places, it never left (signal -61).
 ```
 
 Your phone warns you before you reach your door:
 
 ```text
-21:55 Alert: Tracker following across 3 places — log saved
+21:55 Alert: A device is following you across 3 places — log saved
 21:56 WhatsApp: summary sent to your trusted contact when internet became available
 ```
 
-You stop in a lit public place instead of going home. You open the log, find the tracker in your bag, and hand the full timeline — every place, time, and signal — to the police as evidence.
+You stop in a lit public place instead of going home. You look around knowing someone is there, call for help, and hand the full timeline — every place, time, and signal — to the police as evidence.
 
-Without the Sentinel, you would have carried the tracker home and shown the stalker where you live. With it, the following is detected on the street, the alert reaches your contact, and the evidence is already saved.
+The same alert fires if the tracker is hidden in your bag instead of carried by the follower. Without the Sentinel, you would have walked home followed and shown them where you live. With it, the following is detected on the street, the alert reaches your contact, and the evidence is already saved.
