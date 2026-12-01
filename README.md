@@ -335,3 +335,25 @@ The Sentinel finds the route — station entrance, 120 meters north — and open
 ```
 
 Victim action: follow the guidance, move opposite the signal toward light and people, and never run home or confront the follower. The compass shows where the danger is, the route shows where safety is, and the AI connects the two — so the victim never has to guess which way to run.
+
+## Safe points on the map
+
+The Sentinel marks safe points on the map and treats them as the pattern every escape route is built from:
+
+- **Police stations and posts** — the first choice, marked and alerted the moment an escape route passes near one.
+- **Fire stations and hospitals** — staffed around the clock, marked as safe points.
+- **Stations, terminals, and lit public places with staff** — marked while they are open.
+- **The victim's own safe points** — home is never a safe point during a following alert; a trusted contact's address, a workplace, or any place the victim defines in advance is.
+
+The map shows the victim, the follower on the compass, and the safe points around them. Escape routes prefer safe points in the direction away from the follower, and the AI names them as it guides: "Police post 200 meters north. Turn left at the avenue." When the victim enters a safe point, the alert closes there and the timeline is sent.
+
+### Case 15: the police post on the route
+
+```text
+22:40 street: follower south, near (about 6 meters)
+22:40 map: police post marked 200 meters north, station entrance 120 meters northeast
+22:41 AI: "Police post north, 200 meters. Route open in Google Maps. Turn north now."
+22:43 avenue: follower southwest, far (about 20 meters)
+22:45 police post: you arrive, follower stops outside
+22:45 Alert closed at a safe point: timeline handed to the police
+```
