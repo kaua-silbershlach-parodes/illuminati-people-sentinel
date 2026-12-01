@@ -15,6 +15,18 @@ An installable module of the A Elite Estrangeira Institute platform. It detects 
 - Raises an alert notification the moment a Flipper Zero spam suspect or a following tracker is detected, even with the screen locked.
 - When internet is available, sends the summary to WhatsApp. A Groq API key entered at runtime can turn the aggregate counts into a short investigation note; only aggregates are sent, never the full raw device list.
 
+## Spam protection, WAF-style
+
+Bluetooth advertisements are broadcasts: no phone can stop another device from transmitting them, and there is no radio-level firewall for them. The Sentinel protects the way a WAF protects a server — by rules, filtering, and evidence:
+
+- Rule engine: pairing-flood patterns (many new addresses in seconds, repeated pairing payloads) match a spam rule and raise one alert, not fifty.
+- Alert filtering: repeated spam from the same source is grouped into a single incident, so the victim is warned once and not flooded by the protection itself.
+- Source fingerprint: the incident records the advertisement pattern, timing, signal band, and place, which identifies the attacking device even when its addresses rotate.
+- Follower correlation: if the same spam fingerprint moves with the victim across places, the incident escalates from spam nearby to a following attacker.
+- Evidence first: every matched rule writes time, place, signal, and pattern to the log, ready to hand to the police.
+
+What it cannot do: silence the attacker's radio or stop the operating system from showing its own pairing popups. The protection is detection, filtering, identification, and evidence.
+
 ## Use cases
 
 ### Case 1: a follower in the crowd
@@ -45,12 +57,13 @@ Victim action: stop in a safe public place, check your bag and clothes, do not g
 
 ### Case 3: Flipper Zero spam nearby
 
-Someone near you is sending Bluetooth spam, flooding phones with pairing popups.
+Someone near you is sending Bluetooth spam, flooding phones with pairing popups. The rule engine matches the flood, groups it into one incident, and fingerprints the source.
 
 ```text
 21:49 train: pairing advertisements flooding (12 new devices in 30 seconds)
-21:49 train: source identified as Flipper Zero spam suspect
-Alert: Bluetooth spam nearby — log saved
+21:49 train: spam rule matched — source fingerprinted as Flipper Zero spam suspect
+21:49 train: 47 further advertisements grouped into the same incident
+Alert: Bluetooth spam nearby — one incident, log saved
 ```
 
 Victim action: ignore every pairing popup, do not accept any pairing, move away from the area, and keep the log if the spam follows you.
