@@ -357,3 +357,12 @@ The map shows the victim, the follower on the compass, and the safe points aroun
 22:45 police post: you arrive, follower stops outside
 22:45 Alert closed at a safe point: timeline handed to the police
 ```
+
+Safe points are customized to each person's need, never fixed by the app:
+
+- The victim chooses which point types count: police only, police and hospitals, or any staffed public place.
+- The victim adds personal safe points: a trusted contact's address, a workplace, a relative's home, a guard post on the usual route.
+- The victim sets the alert sensitivity: how many segments a device must survive before the alert fires, and which distance band counts as near.
+- The victim chooses who receives the WhatsApp timeline, and in which language the AI guides the escape.
+- A parent configures it for a child, a family configures it for an elderly relative, a worker configures it for a night route: the same Sentinel, tuned to the life it protects.
+
