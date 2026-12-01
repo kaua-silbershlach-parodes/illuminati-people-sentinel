@@ -243,3 +243,36 @@ With two or more receivers, the compass becomes a map point. The follower is no 
 22:04 square: follower position 6 meters south, closing
 22:04 Alert sent: live position shared with trusted contact
 ```
+
+## Every device that transmits
+
+The Sentinel hears anything that transmits Bluetooth Low Energy or Wi-Fi advertisements. That covers far more than phones:
+
+- **People's devices**: phones, watches, earbuds, fitness bands — the crowd baseline.
+- **Trackers**: AirTag and Find My devices, SmartTag, Tile, and other BLE tags, hidden in bags, clothes, or under cars.
+- **Spam sources**: Flipper Zero and other BLE spam senders, fingerprinted by their advertisement patterns.
+- **Drones**: drones broadcasting Remote ID over BLE or Wi-Fi announce their identity and position; the Sentinel logs them like any other device and alerts when one follows the victim across places. A drone with Remote ID off and a silent radio link is not heard.
+- **Cameras and recorders**: Wi-Fi cameras, smart doorbells, and BLE-connected recorders advertise while active; a hidden camera that streams over Wi-Fi is a device on the air. A wired camera, or one recording silently to a memory card with radios off, transmits nothing and cannot be heard by radio scanning — finding those needs a lens and RF sweep, which is a different instrument.
+- **Vehicles and infrastructure**: tire-pressure sensors, BLE beacons, smart locks, and transit beacons join the baseline, so a route through a station is measured against what is normally there.
+- **Medical and safety devices**: hearing aids, glucose monitors, and fall detectors are classified as protected devices and never raise follower alerts.
+
+### Case 11: a drone following the route
+
+```text
+22:10 square: drone Remote ID detected (signal -78, far, altitude reported)
+22:13 street: same drone present after two turns (signal -72, near)
+22:16 station exit: drone still present, crowd gone (signal -70)
+Alert: Drone following across 3 places — log saved
+```
+
+Victim action: enter a covered public place, do not go home, call the police, and hand over the log with the drone's Remote ID and timeline.
+
+### Case 12: a hidden Wi-Fi camera in a rented room
+
+```text
+23:02 room: unknown Wi-Fi camera advertising (signal -58, very close)
+23:03 room: signal strongest at the smoke-detector corner (signal -49)
+Alert: Active Wi-Fi camera in this room — log saved
+```
+
+Victim action: leave the room, do not touch the device, call the police, and hand over the log. A camera that transmits nothing will not appear here; the Sentinel says so instead of promising what radio cannot hear.
