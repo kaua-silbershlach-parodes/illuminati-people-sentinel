@@ -366,3 +366,23 @@ Safe points are customized to each person's need, never fixed by the app:
 - The victim chooses who receives the WhatsApp timeline, and in which language the AI guides the escape.
 - A parent configures it for a child, a family configures it for an elderly relative, a worker configures it for a night route: the same Sentinel, tuned to the life it protects.
 
+## The red-team reality: both sides have it
+
+Everyone knows thieves have the same tools. A detector that protects a victim also tells an attacker when he is being watched, and the police use the same class of device to protect victims and collect evidence. This project states that openly instead of pretending otherwise:
+
+- **The attacker with a Sentinel** learns that a protected place is watching, sees police receivers on his own compass, and knows his tracker was detected. That is why the Sentinel never relies on secrecy: alerts fire early, evidence leaves the victim's phone immediately, and safe points close the escape before the attacker can react.
+- **The police with a Sentinel** receive the victim's timeline while the pursuit is happening, watch the same fingerprints at protected places, and arrive with evidence already preserved — places, times, signals, and direction.
+- **In war**, both sides already detect drones and radios this way: radar, radio detection, and Remote ID receivers on every side. The Sentinel is the civilian form of the same reality, pointed at protecting people instead of targeting them.
+
+### Case 16: both sides equipped
+
+```text
+22:40 street: victim's Sentinel alerts — follower south, near
+22:41 attacker's Sentinel shows the station's protected receiver ahead
+22:42 victim turns north to the police post: follower turns too, still south
+22:44 police post receiver logs the follower fingerprint as the victim arrives
+22:45 victim inside the post: follower stops outside, fingerprint already recorded
+22:47 follower leaves: police hold the full timeline from both the victim and the post
+```
+
+The attacker knowing he was detected does not undo the protection: the victim reached safety, the evidence left her phone before he could react, and the fingerprint that identifies his device is already with the police. A tool both sides can hold still protects the side that acts first — and the Sentinel is built so the victim acts first.
